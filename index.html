@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traffic90 Ultimate Tool v10.0 PRO MAX</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #667eea;
+        --secondary: #764ba2;
+        --success: #10b981;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+        --info: #3b82f6;
+        --purple: #8b5cf6;
+        --pink: #ec4899;
+        --orange: #f97316;
+        --cyan: #06b6d4;
+        --bg-main: #ffffff;
+        --bg-secondary: #f5f7fa;
+        --text-primary: #333;
+        --text-secondary: #666;
+        --border: #e0e0e0;
+      }
+
+      body.dark-mode {
+        --primary: #8b9dff;
+        --secondary: #a98ec9;
+        --bg-main: #1a1a2e;
+        --bg-secondary: #16213e;
+        --text-primary: #e4e4e7;
+        --text-secondary: #a1a1aa;
+        --border: #3f3f46;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        min-height: 100vh;
+        padding: 20px;
+        transition: all 0.3s;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      #particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: var(--bg-main);
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        position: relative;
+        z-index: 1;
+      }
+
+      .header {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        padding: 30px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 70%
+        );
+        animation: headerPulse 15s infinite;
+      }
+
+      @keyframes headerPulse {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(10%, 10%);
+        }
+      }
+
+      .header h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+        animation: glow 2s ease-in-out infinite alternate;
+        position: relative;
+        z-index: 1;
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px var(--primary);
+        }
+        to {
+          text-shadow: 0 0 20px #fff, 0 0 30px #fff, 0 0 40px var(--primary),
+            0 0 50px var(--primary);
+        }
+      }
+
+      .header p {
+        opacity: 0.9;
+        font-size: 14px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .version-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        padding: 8px 20px;
+        border-radius: 25px;
+        font-size: 13px;
+        font-weight: 700;
+        animation: badgePulse 2s infinite;
+        box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        z-index: 2;
+      }
+
+      @keyframes badgePulse {
+        0%,
+        100% {
+          transform: scale(1) rotate(0deg);
+        }
+        50% {
+          transform: scale(1.1) rotate(2deg);
+        }
+      }
+
+      .theme-toggle {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(10px);
+        border: none;
+        padding: 10px 18px;
+        border-radius: 25px;
+        cursor: pointer;
+        color: white;
+        font-size: 20px;
+        transition: all 0.3s;
+        z-index: 2;
+      }
+
+      .theme-toggle:hover {
+        background: rgba(255, 255, 255, 0.35);
+        transform: rotate(180deg) scale(1.1);
+      }
+
+      .tabs {
+        display: flex;
+        background: var(--bg-secondary);
+        border-bottom: 2px solid var(--border);
+        overflow-x: auto;
+        flex-wrap: wrap;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .tab {
+        flex: 1;
+        min-width: 100px;
+        padding: 15px 10px;
+        text-align: center;
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--text-secondary);
+        transition: all 0.3s;
+        border-bottom: 3px solid transparent;
+        font-size: 13px;
+        position: relative;
+      }
+
+      .tab:hover {
+        background: var(--bg-main);
+        transform: translateY(-2px);
+      }
+
+      .tab.active {
+        color: var(--primary);
+        background: var(--bg-main);
+        border-bottom-color: var(--primary);
+      }
+
+      .tab .badge {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        background: var(--danger);
+        color: white;
+        font-size: 10px;
+        padding: 3px 7px;
+        border-radius: 12px;
+        animation: shake 0.5s infinite;
+      }
+
+      .tab-content {
+        display: none;
+        padding: 30px;
+        animation: fadeIn 0.3s;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .stat-card {
+        background: linear-gradient(
+          135deg,
+          var(--bg-secondary) 0%,
+          var(--bg-main) 100%
+        );
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        transition: all 0.3s;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid var(--border);
+      }
+
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(102, 126, 234, 0.1),
+          transparent
+        );
+        transform: rotate(45deg);
+        transition: all 0.6s;
+      }
+
+      .stat-card:hover::before {
+        left: 100%;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        border-color: var(--primary);
+      }
+
+      .stat-number {
+        font-size: 36px;
+        font-weight: bold;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 8px;
+        position: relative;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 600;
+      }
+
+      .input-section {
+        margin-bottom: 20px;
+      }
+
+      .input-section label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: var(--text-primary);
+        font-size: 15px;
+      }
+
+      textarea {
+        width: 100%;
+        height: 200px;
+        padding: 15px;
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        font-size: 14px;
+        font-family: "Courier New", monospace;
+        resize: vertical;
+        transition: all 0.3s;
+        background: var(--bg-main);
+        color: var(--text-primary);
+      }
+
+      textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        transform: scale(1.01);
+      }
+
+      .input-group {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .input-group input,
+      .input-group select {
+        flex: 1;
+        min-width: 150px;
+        padding: 12px 15px;
+        border: 2px solid var(--border);
+        border-radius: 10px;
+        font-size: 14px;
+        transition: all 0.3s;
+        background: var(--bg-main);
+        color: var(--text-primary);
+      }
+
+      .input-group input:focus,
+      .input-group select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .button-group {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        padding: 14px 28px;
+        font-size: 15px;
+        font-weight: 600;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      button::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+      }
+
+      button:hover::after {
+        width: 300px;
+        height: 300px;
+      }
+
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        flex: 1;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+      }
+
+      .btn-secondary {
+        background: var(--bg-secondary);
+        color: var(--text-secondary);
+      }
+      .btn-export {
+        background: var(--success);
+        color: white;
+        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+      }
+      .btn-danger {
+        background: var(--danger);
+        color: white;
+        box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+      }
+      .btn-info {
+        background: var(--info);
+        color: white;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+      }
+      .btn-purple {
+        background: var(--purple);
+        color: white;
+        box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+      }
+      .btn-pink {
+        background: var(--pink);
+        color: white;
+        box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+      }
+      .btn-orange {
+        background: var(--orange);
+        color: white;
+        box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+      }
+      .btn-cyan {
+        background: var(--cyan);
+        color: white;
+        box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+      }
+
+      .result-box {
+        margin-top: 25px;
+        padding: 25px;
+        background: var(--bg-secondary);
+        border-radius: 15px;
+        border-left: 5px solid var(--primary);
+        display: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .result-box.show {
+        display: block;
+        animation: slideIn 0.4s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .result-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .success {
+        color: var(--success);
+      }
+      .error {
+        color: var(--danger);
+      }
+
+      .duplicate-list {
+        background: var(--bg-main);
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 15px;
+        max-height: 400px;
+        overflow-y: auto;
+      }
+
+      .duplicate-item {
+        padding: 14px;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #fef2f2, #fee2e2);
+        border-left: 4px solid var(--danger);
+        border-radius: 8px;
+        font-family: "Courier New", monospace;
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s;
+      }
+
+      body.dark-mode .duplicate-item {
+        background: linear-gradient(
+          135deg,
+          rgba(239, 68, 68, 0.15),
+          rgba(239, 68, 68, 0.1)
+        );
+      }
+
+      .duplicate-item:hover {
+        transform: translateX(8px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .duplicate-item .id {
+        font-weight: bold;
+        color: var(--danger);
+        font-size: 14px;
+      }
+
+      .copy-btn {
+        padding: 6px 12px;
+        font-size: 11px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 600;
+      }
+
+      .copy-btn:hover {
+        background: var(--secondary);
+        transform: scale(1.05);
+      }
+
+      .info-box {
+        background: linear-gradient(135deg, #eff6ff, #dbeafe);
+        border-left: 5px solid var(--info);
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--text-primary);
+        box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+      }
+
+      body.dark-mode .info-box {
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.15),
+          rgba(59, 130, 246, 0.1)
+        );
+      }
+
+      .tip-box {
+        background: linear-gradient(135deg, var(--orange), var(--pink));
+        color: white;
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        line-height: 1.8;
+        box-shadow: 0 6px 20px rgba(249, 115, 22, 0.3);
+      }
+
+      .tip-box strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 17px;
+      }
+
+      .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: var(--bg-main);
+        padding: 18px 25px;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        z-index: 2000;
+        animation: slideInRight 0.4s;
+        display: none;
+        color: var(--text-primary);
+        border-left: 5px solid var(--success);
+        max-width: 380px;
+        backdrop-filter: blur(10px);
+      }
+
+      @keyframes slideInRight {
+        from {
+          transform: translateX(400px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      .toggle-switch {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 15px 0;
+      }
+
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 55px;
+        height: 28px;
+      }
+
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 28px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 20px;
+        width: 20px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+
+      input:checked + .slider {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+      }
+      input:checked + .slider:before {
+        transform: translateX(27px);
+      }
+
+      .drag-drop-zone {
+        border: 3px dashed var(--border);
+        border-radius: 15px;
+        padding: 50px 40px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: var(--bg-secondary);
+        margin-bottom: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .drag-drop-zone::before {
+        content: "📂";
+        position: absolute;
+        font-size: 80px;
+        opacity: 0.1;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .drag-drop-zone:hover,
+      .drag-drop-zone.dragover {
+        border-color: var(--primary);
+        background: rgba(102, 126, 234, 0.05);
+        transform: scale(1.02);
+      }
+
+      .quick-action-card {
+        background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-bottom: 15px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+      }
+
+      .quick-action-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.2) 0%,
+          transparent 70%
+        );
+        transition: transform 0.6s;
+      }
+
+      .quick-action-card:hover::before {
+        transform: translate(10%, 10%);
+      }
+
+      .quick-action-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+      }
+
+      .quick-action-card h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .quick-action-card p {
+        font-size: 14px;
+        opacity: 0.95;
+        position: relative;
+        z-index: 1;
+      }
+
+      .floating-toolbar {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        z-index: 100;
+      }
+
+      .floating-btn {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 22px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .floating-btn:hover {
+        transform: scale(1.15) translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      }
+
+      .footer {
+        text-align: center;
+        padding: 25px;
+        color: var(--text-secondary);
+        font-size: 13px;
+        border-top: 2px solid var(--border);
+        background: var(--bg-secondary);
+      }
+
+      .feature-card {
+        background: var(--bg-secondary);
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        border-left: 4px solid var(--info);
+        transition: all 0.3s;
+      }
+
+      .feature-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .badge-pro {
+        display: inline-block;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 11px;
+        font-weight: 700;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 24px;
+        }
+        .stats-row {
+          grid-template-columns: 1fr 1fr;
+        }
+        .button-group {
+          flex-direction: column;
+        }
+        button {
+          width: 100%;
+          justify-content: center;
+        }
+        .tab {
+          min-width: 85px;
+          font-size: 11px;
+          padding: 12px 6px;
+        }
+        .floating-toolbar {
+          right: 15px;
+          bottom: 15px;
+        }
+        .floating-btn {
+          width: 50px;
+          height: 50px;
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="particles"></canvas>
+
+    <div class="container">
+      <div class="header">
+        <button
+          class="theme-toggle"
+          onclick="toggleDarkMode()"
+          title="Chuyển chế độ"
+        >
+          🌓
+        </button>
+        <div class="version-badge">v10.0 PRO MAX 🔥</div>
+        <h1>🚀 Traffic90 Ultimate Tool</h1>
+        <p>
+          Hệ Thống Quản Lý Comment ID Chuyên Nghiệp Nhất Việt Nam |
+          qq88.traffic90.com
+        </p>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab(0)">
+          🔍 Kiểm Tra
+          <span class="badge" id="dupBadge" style="display: none">0</span>
+        </div>
+        <div class="tab" onclick="switchTab(1)">⚖️ So Sánh</div>
+        <div class="tab" onclick="switchTab(2)">🧹 Làm Sạch</div>
+        <div class="tab" onclick="switchTab(3)">✂️ Chia Nhỏ</div>
+        <div class="tab" onclick="switchTab(4)">🔀 Gộp File</div>
+        <div class="tab" onclick="switchTab(5)">🎲 Ngẫu Nhiên</div>
+        <div class="tab" onclick="switchTab(6)">🎯 Thao Tác Nhanh</div>
+      </div>
+
+      <!-- TAB 1: Kiểm Tra -->
+      <div class="tab-content active">
+        <div class="tip-box">
+          <strong>💡 Mẹo Pro:</strong>
+          Bật "Tự động kiểm tra" để tự động check ngay khi paste! Hỗ trợ kéo thả
+          file trực tiếp.
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-number" id="duplicateCount">0</div>
+            <div class="stat-label">Lần Xuất Hiện</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="totalIds">0</div>
+            <div class="stat-label">Tổng Số ID</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="uniqueIds">0</div>
+            <div class="stat-label">ID Duy Nhất</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="dupPercentage">0%</div>
+            <div class="stat-label">Tỷ Lệ Trùng</div>
+          </div>
+        </div>
+
+        <div
+          class="drag-drop-zone"
+          id="dropZone"
+          ondrop="handleDrop(event)"
+          ondragover="handleDragOver(event)"
+          ondragleave="handleDragLeave(event)"
+          onclick="document.getElementById('fileInput').click()"
+        >
+          <div style="position: relative; z-index: 1">
+            📂 <strong>Kéo thả file vào đây</strong> hoặc nhấn để chọn<br />
+            <small>Hỗ trợ: .txt, .csv, .json - Tối đa 10MB</small>
+          </div>
+        </div>
+        <input
+          type="file"
+          id="fileInput"
+          accept=".txt,.csv,.json"
+          style="display: none"
+          onchange="handleFileSelect(event)"
+        />
+
+        <div class="input-section">
+          <label for="input">📝 Nhập danh sách link hoặc ID</label>
+          <textarea
+            id="input"
+            placeholder="Dán links hoặc IDs vào đây...
+
+Ví dụ:
+https://facebook.com/comment/?comment_id=123456789
+https://qq88.traffic90.com/comment/987654321
+123456789"
+            oninput="updateCharCount()"
+          ></textarea>
+          <div
+            style="
+              font-size: 12px;
+              color: var(--text-secondary);
+              margin-top: 8px;
+              display: flex;
+              justify-content: space-between;
+              flex-wrap: wrap;
+            "
+          >
+            <div>
+              <span id="lineCount">0 dòng</span> |
+              <span id="charCount">0 ký tự</span> |
+              <span id="wordCount">0 từ</span>
+            </div>
+            <div style="color: var(--primary); font-weight: 600">
+              <span id="idCount">0 IDs phát hiện</span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style="
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+          "
+        >
+          <div class="toggle-switch">
+            <label class="switch">
+              <input type="checkbox" id="showDetails" checked />
+              <span class="slider"></span>
+            </label>
+            <span>Hiển thị chi tiết ID trùng</span>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button class="btn-primary" onclick="checkDup()">
+            <span>🔍</span><span>Kiểm Tra Trùng</span>
+          </button>
+          <button
+            class="btn-danger"
+            onclick="removeDuplicates()"
+            id="removeDupBtn"
+            style="display: none"
+          >
+            <span>🗑️</span><span>Xóa Trùng</span>
+          </button>
+          <button
+            class="btn-info"
+            onclick="copyUniqueIds()"
+            id="copyIdsBtn"
+            style="display: none"
+          >
+            <span>📋</span><span>Copy ID Duy Nhất</span>
+          </button>
+          <button
+            class="btn-export"
+            onclick="exportResults()"
+            id="exportBtn"
+            style="display: none"
+          >
+            <span>📥</span><span>Xuất File</span>
+          </button>
+          <button class="btn-purple" onclick="exportDuplicatesOnly()">
+            <span>📤</span><span>Xuất Chỉ Trùng</span>
+          </button>
+          <button class="btn-secondary" onclick="clearAll()">
+            <span>🗑️</span><span>Xóa Tất Cả</span>
+          </button>
+        </div>
+        <div class="result-box" id="result"></div>
+      </div>
+
+      <!-- TAB 2: So Sánh -->
+      <div class="tab-content">
+        <div class="info-box">
+          ⚖️ <strong>So Sánh Danh Sách Nâng Cao:</strong> So sánh tối đa 3 danh
+          sách cùng lúc, tìm ID chung, riêng và phân tích chi tiết.
+        </div>
+
+        <div class="input-section">
+          <label>📋 Danh Sách A (Bắt buộc)</label>
+          <textarea
+            id="listA"
+            placeholder="Dán danh sách đầu tiên..."
+            style="height: 130px"
+          ></textarea>
+        </div>
+
+        <div class="input-section">
+          <label>📋 Danh Sách B (Bắt buộc)</label>
+          <textarea
+            id="listB"
+            placeholder="Dán danh sách thứ hai..."
+            style="height: 130px"
+          ></textarea>
+        </div>
+
+        <div class="input-section">
+          <label
+            >📋 Danh Sách C (Tùy chọn) <span class="badge-pro">PRO</span></label
+          >
+          <textarea
+            id="listC"
+            placeholder="Dán danh sách thứ ba (không bắt buộc)..."
+            style="height: 130px"
+          ></textarea>
+        </div>
+
+        <div class="button-group">
+          <button class="btn-primary" onclick="compareLists()">
+            <span>⚖️</span><span>So Sánh Ngay</span>
+          </button>
+          <button class="btn-export" onclick="exportComparison()">
+            <span>📥</span><span>Xuất Kết Quả</span>
+          </button>
+          <button class="btn-info" onclick="swapLists()">
+            <span>🔄</span><span>Đổi A ↔ B</span>
+          </button>
+          <button class="btn-secondary" onclick="clearCompare()">
+            <span>🗑️</span><span>Xóa</span>
+          </button>
+        </div>
+        <div class="result-box" id="compareResult"></div>
+      </div>
+
+      <!-- TAB 3: Làm Sạch -->
+      <div class="tab-content">
+        <div class="info-box">
+          🧹 <strong>Làm Sạch & Định Dạng Nâng Cao:</strong> Làm sạch, định dạng
+          và trích xuất ID với nhiều tùy chọn lọc thông minh.
+        </div>
+
+        <div class="input-section">
+          <label>📝 Nhập Links Hoặc Dữ Liệu</label>
+          <textarea
+            id="cleanInput"
+            placeholder="Dán links hoặc dữ liệu cần làm sạch..."
+          ></textarea>
+        </div>
+
+        <div class="feature-card">
+          <strong>🔧 Tùy Chọn Làm Sạch Nâng Cao:</strong>
+          <div class="toggle-switch">
+            <label class="switch">
+              <input type="checkbox" id="removeEmpty" checked />
+              <span class="slider"></span>
+            </label>
+            <span>Xóa dòng trống</span>
+          </div>
+          <div class="toggle-switch">
+            <label class="switch">
+              <input type="checkbox" id="removeDupClean" checked />
+              <span class="slider"></span>
+            </label>
+            <span>Xóa trùng lặp</span>
+          </div>
+          <div class="toggle-switch">
+            <label class="switch">
+              <input type="checkbox" id="sortClean" />
+              <span class="slider"></span>
+            </label>
+            <span>Tự động sắp xếp A-Z</span>
+          </div>
+          <div class="toggle-switch">
+            <label class="switch">
+              <input type="checkbox" id="trimSpaces" checked />
+              <span class="slider"></span>
+            </label>
+            <span>Xóa khoảng trắng thừa</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label style="min-width: 140px">Định dạng xuất:</label>
+          <select id="formatType" onchange="toggleCustomFormat()">
+            <option value="ids">Chỉ ID (một dòng một ID)</option>
+            <option value="facebook">Facebook Links</option>
+            <option value="qq88">qq88.traffic90.com Links</option>
+            <option value="custom">Tùy chỉnh</option>
+          </select>
+        </div>
+
+        <div class="input-group" id="customFormatGroup" style="display: none">
+          <input
+            type="text"
+            id="customFormat"
+            placeholder="VD: https://yoursite.com/comment/{id}"
+            style="flex: 1"
+          />
+        </div>
+
+        <div class="button-group">
+          <button class="btn-primary" onclick="extractIds()">
+            <span>🔢</span><span>Trích Xuất ID</span>
+          </button>
+          <button class="btn-info" onclick="sortLinks()">
+            <span>🔄</span><span>Sắp Xếp</span>
+          </button>
+          <button class="btn-export" onclick="cleanAll()">
+            <span>🧹</span><span>Làm Sạch Tất Cả</span>
+          </button>
+          <button class="btn-purple" onclick="formatLinks()">
+            <span>✨</span><span>Định Dạng Links</span>
+          </button>
+          <button class="btn-secondary" onclick="clearClean()">
+            <span>🗑️</span><span>Xóa</span>
+          </button>
+        </div>
+        <div class="result-box" id="cleanResult"></div>
+      </div>
+
+      <!-- TAB 4: Chia Nhỏ -->
+      <div class="tab-content">
+        <div class="info-box">
+          ✂️ <strong>Chia Nhỏ Danh Sách Thông Minh:</strong> Chia danh sách lớn
+          thành các phần nhỏ theo nhiều tiêu chí khác nhau.
+        </div>
+
+        <div class="input-section">
+          <label>📝 Nhập Links Cần Chia</label>
+          <textarea
+            id="splitInput"
+            placeholder="Dán links cần chia nhỏ..."
+          ></textarea>
+        </div>
+
+        <div class="input-group">
+          <label style="min-width: 120px">Chia theo:</label>
+          <select id="splitType" onchange="updateSplitPlaceholder()">
+            <option value="lines">Số dòng mỗi phần</option>
+            <option value="parts">Số phần muốn chia</option>
+          </select>
+          <input
+            type="number"
+            id="splitValue"
+            placeholder="Nhập giá trị"
+            min="1"
+            value="100"
+          />
+        </div>
+
+        <div class="feature-card">
+          <strong>⚙️ Tùy chọn chia:</strong>
+          <div class="toggle-switch">
+            <label class="switch">
+              <input type="checkbox" id="splitRemoveDup" />
+              <span class="slider"></span>
+            </label>
+            <span>Xóa trùng trước khi chia</span>
+          </div>
+          <div class="toggle-switch">
+            <label class="switch">
+              <input type="checkbox" id="splitShuffle" />
+              <span class="slider"></span>
+            </label>
+            <span>Xáo trộn ngẫu nhiên trước khi chia</span>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button class="btn-primary" onclick="splitList()">
+            <span>✂️</span><span>Chia Ngay</span>
+          </button>
+          <button class="btn-export" onclick="downloadAllSplits()">
+            <span>📥</span><span>Tải Tất Cả</span>
+          </button>
+          <button class="btn-secondary" onclick="clearSplit()">
+            <span>🗑️</span><span>Xóa</span>
+          </button>
+        </div>
+        <div class="result-box" id="splitResult"></div>
+      </div>
+
+      <!-- TAB 5: Gộp File -->
+      <div class="tab-content">
+        <div class="info-box">
+          🔀 <strong>Gộp Nhiều File Thông Minh:</strong> Kết hợp nhiều file với
+          tính năng xóa trùng và sắp xếp tự động.
+        </div>
+
+        <div
+          class="drag-drop-zone"
+          onclick="document.getElementById('mergeFiles').click()"
+        >
+          <div style="position: relative; z-index: 1">
+            📁 <strong>Chọn hoặc kéo thả nhiều file</strong><br />
+            <small>Hỗ trợ: .txt, .csv - Có thể chọn nhiều file cùng lúc</small>
+          </div>
+        </div>
+        <input
+          type="file"
+          id="mergeFiles"
+          multiple
+          accept=".txt,.csv"
+          style="display: none"
+          onchange="handleMergeFiles(event)"
+        />
+
+        <div id="mergeFileList" style="margin: 20px 0"></div>
+
+        <div class="feature-card">
+          <strong>🔧 Tùy chọn gộp:</strong>
+          <div class="toggle-switch">
+            <label class="switch">
+              <input type="checkbox" id="mergeRemoveDup" checked />
+              <span class="slider"></span>
+            </label>
+            <span>Xóa trùng sau khi gộp</span>
+          </div>
+          <div class="toggle-switch">
+            <label class="switch">
+              <input type="checkbox" id="mergeSortAlpha" />
+              <span class="slider"></span>
+            </label>
+            <span>Sắp xếp theo thứ tự ABC</span>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button class="btn-primary" onclick="mergeFiles()">
+            <span>🔀</span><span>Gộp File</span>
+          </button>
+          <button class="btn-export" onclick="exportMerged()">
+            <span>📥</span><span>Xuất File Gộp</span>
+          </button>
+          <button class="btn-secondary" onclick="clearMerge()">
+            <span>🗑️</span><span>Xóa</span>
+          </button>
+        </div>
+        <div class="result-box" id="mergeResult"></div>
+      </div>
+
+      <!-- TAB 6: Ngẫu Nhiên -->
+      <div class="tab-content">
+        <div class="info-box">
+          🎲 <strong>Chọn Ngẫu Nhiên Thông Minh:</strong> Chọn ngẫu nhiên với
+          nhiều thuật toán và tùy chọn nâng cao.
+        </div>
+
+        <div class="input-section">
+          <label>📝 Danh Sách Nguồn</label>
+          <textarea id="randomInput" placeholder="Dán danh sách..."></textarea>
+        </div>
+
+        <div class="input-group">
+          <label style="min-width: 150px">Số lượng cần chọn:</label>
+          <input
+            type="number"
+            id="randomCount"
+            placeholder="VD: 10"
+            min="1"
+            value="10"
+          />
+        </div>
+
+        <div class="feature-card">
+          <strong>🎯 Tùy chọn ngẫu nhiên:</strong>
+          <div class="toggle-switch">
+            <label class="switch">
+              <input type="checkbox" id="randomUnique" checked />
+              <span class="slider"></span>
+            </label>
+            <span>Không lặp lại (mỗi item chỉ chọn 1 lần)</span>
+          </div>
+          <div class="toggle-switch">
+            <label class="switch">
+              <input type="checkbox" id="randomSort" />
+              <span class="slider"></span>
+            </label>
+            <span>Sắp xếp kết quả sau khi chọn</span>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button class="btn-primary" onclick="randomPick()">
+            <span>🎲</span><span>Chọn Ngẫu Nhiên</span>
+          </button>
+          <button class="btn-purple" onclick="shuffleList()">
+            <span>🔀</span><span>Xáo Trộn Toàn Bộ</span>
+          </button>
+          <button class="btn-export" onclick="exportRandom()">
+            <span>📥</span><span>Xuất Kết Quả</span>
+          </button>
+          <button class="btn-secondary" onclick="clearRandom()">
+            <span>🗑️</span><span>Xóa</span>
+          </button>
+        </div>
+        <div class="result-box" id="randomResult"></div>
+      </div>
+
+      <!-- TAB 7: Thao Tác Nhanh -->
+      <div class="tab-content">
+        <div class="info-box">
+          🎯 <strong>Thao Tác Nhanh:</strong> Các tác vụ thường dùng chỉ với 1-2
+          cú nhấp chuột!
+        </div>
+
+        <div class="quick-action-card" onclick="quickCheckPaste()">
+          <h3>⚡ Check Nhanh Từ Clipboard</h3>
+          <p>Kiểm tra trùng lặp từ clipboard ngay lập tức mà không cần paste</p>
+        </div>
+
+        <div class="quick-action-card" onclick="quickExtractIds()">
+          <h3>🔢 Lấy ID Nhanh</h3>
+          <p>Trích xuất tất cả comment ID từ clipboard và copy kết quả</p>
+        </div>
+
+        <div class="quick-action-card" onclick="quickRemoveDuplicates()">
+          <h3>🗑️ Xóa Trùng Nhanh</h3>
+          <p>Xóa trùng lặp từ dữ liệu clipboard và copy danh sách sạch</p>
+        </div>
+
+        <div class="quick-action-card" onclick="quickSortList()">
+          <h3>🔄 Sắp Xếp Nhanh</h3>
+          <p>Sắp xếp dữ liệu clipboard theo thứ tự A-Z</p>
+        </div>
+
+        <div class="quick-action-card" onclick="quickCountIds()">
+          <h3>🔢 Đếm ID Nhanh</h3>
+          <p>Đếm số lượng ID trong clipboard và hiển thị thống kê</p>
+        </div>
+
+        <div class="feature-card">
+          <h3 style="margin-bottom: 15px">⌨️ Phím Tắt</h3>
+          <div
+            style="
+              font-size: 13px;
+              line-height: 2.5;
+              color: var(--text-secondary);
+            "
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 10px;
+                border-bottom: 1px solid var(--border);
+                border-radius: 8px;
+                margin-bottom: 5px;
+                background: var(--bg-main);
+              "
+            >
+              <strong style="color: var(--primary)">Ctrl + D</strong>
+              <span>Kiểm tra trùng</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 10px;
+                border-bottom: 1px solid var(--border);
+                border-radius: 8px;
+                margin-bottom: 5px;
+                background: var(--bg-main);
+              "
+            >
+              <strong style="color: var(--primary)">Ctrl + E</strong>
+              <span>Xuất file</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                padding: 10px;
+                border-bottom: 1px solid var(--border);
+                border-radius: 8px;
+                margin-bottom: 5px;
+                background: var(--bg-main);
+              "
+            >
+              <strong style="color: var(--primary)">Ctrl + K</strong>
+              <span>Xóa tất cả</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div style="margin-bottom: 10px">
+          Được tạo với ❤️ cho Traffic90 Community
+        </div>
+        <div style="font-weight: 600; color: var(--primary)">
+          v10.0 PRO MAX 🔥 | qq88.traffic90.com
+        </div>
+        <div style="margin-top: 8px; font-size: 11px">
+          © 2024 Traffic90. All rights reserved.
+        </div>
+      </div>
+    </div>
+
+    <div class="floating-toolbar">
+      <button
+        class="floating-btn"
+        onclick="scrollToTop()"
+        title="Lên đầu trang"
+      >
+        ⬆️
+      </button>
+      <button class="floating-btn" onclick="quickExport()" title="Xuất nhanh">
+        📥
+      </button>
+      <button class="floating-btn" onclick="showHelp()" title="Trợ giúp">
+        ❓
+      </button>
+    </div>
+
+    <div class="notification" id="notification">
+      <div id="notificationContent"></div>
+    </div>
+
+    <script>
+      let duplicateData = {};
+      let stats = { totalChecks: 0, totalDuplicates: 0, totalExports: 0 };
+      let splitParts = [];
+      let mergedContent = "";
+      let filesList = [];
+      let comparisonResult = null;
+
+      function loadData() {
+        const saved = localStorage.getItem("traffic90DataV10");
+        if (saved) {
+          try {
+            const data = JSON.parse(saved);
+            stats = data.stats || stats;
+          } catch (e) {}
+        }
+        if (localStorage.getItem("darkMode") === "true") {
+          document.body.classList.add("dark-mode");
+        }
+        initParticles();
+      }
+
+      function saveData() {
+        localStorage.setItem("traffic90DataV10", JSON.stringify({ stats }));
+      }
+
+      loadData();
+
+      function initParticles() {
+        const canvas = document.getElementById("particles");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        for (let i = 0; i < 50; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 2 + 1,
+            vx: Math.random() * 0.5 - 0.25,
+            vy: Math.random() * 0.5 - 0.25,
+          });
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "rgba(102, 126, 234, 0.5)";
+
+          particles.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > canvas.width) p.vx = -p.vx;
+            if (p.y < 0 || p.y > canvas.height) p.vy = -p.vy;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          requestAnimationFrame(animate);
+        }
+
+        animate();
+        window.addEventListener("resize", () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        });
+      }
+
+      function switchTab(index) {
+        const tabs = document.querySelectorAll(".tab");
+        const contents = document.querySelectorAll(".tab-content");
+        tabs.forEach((tab, i) => tab.classList.toggle("active", i === index));
+        contents.forEach((content, i) =>
+          content.classList.toggle("active", i === index)
+        );
+      }
+
+      function extractCommentIds(text) {
+        const regex =
+          /comment_id[=:]?\s*(\d+)|\/comment\/(\d+)|comment\/\?comment_id=(\d+)|\b(\d{15,})\b/g;
+        const ids = [];
+        let match;
+        while ((match = regex.exec(text)) !== null) {
+          const id = match[1] || match[2] || match[3] || match[4];
+          if (id) ids.push(id);
+        }
+        return ids;
+      }
+
+      function updateCharCount() {
+        const input = document.getElementById("input").value;
+        const lines = input.split("\n").filter((l) => l.trim());
+        const words = input
+          .trim()
+          .split(/\s+/)
+          .filter((w) => w);
+        const ids = extractCommentIds(input);
+
+        document.getElementById(
+          "lineCount"
+        ).textContent = `${lines.length} dòng`;
+        document.getElementById(
+          "charCount"
+        ).textContent = `${input.length} ký tự`;
+        document.getElementById("wordCount").textContent = `${words.length} từ`;
+        document.getElementById(
+          "idCount"
+        ).textContent = `${ids.length} IDs phát hiện`;
+      }
+
+      function checkDup() {
+        const startTime = performance.now();
+        const input = document.getElementById("input").value;
+
+        if (!input.trim()) {
+          showNotification("❌ Vui lòng nhập dữ liệu!", "error");
+          return;
+        }
+
+        const ids = extractCommentIds(input);
+        duplicateData = {};
+        ids.forEach((id) => {
+          duplicateData[id] = (duplicateData[id] || 0) + 1;
+        });
+
+        const duplicates = Object.entries(duplicateData).filter(
+          ([id, count]) => count > 1
+        );
+        const totalDups = duplicates.reduce(
+          (sum, [id, count]) => sum + count,
+          0
+        );
+        const uniqueCount = new Set(ids).size;
+        const processTime = Math.round(performance.now() - startTime);
+
+        stats.totalChecks++;
+        stats.totalDuplicates += duplicates.length;
+        saveData();
+
+        document.getElementById("totalIds").textContent = ids.length;
+        document.getElementById("uniqueIds").textContent = uniqueCount;
+        document.getElementById("dupPercentage").textContent =
+          ids.length > 0
+            ? ((duplicates.length / ids.length) * 100).toFixed(1) + "%"
+            : "0%";
+
+        const result = document.getElementById("result");
+        result.className = "result-box show";
+
+        if (duplicates.length === 0) {
+          result.innerHTML = `
+          <div class="result-header success">
+            ✅ Không Có ID Trùng Lặp!
+          </div>
+          <p style="font-size: 15px; margin-top: 10px;">
+            🎉 Tuyệt vời! Tất cả <strong>${ids.length} ID</strong> đều là duy nhất.<br>
+            ⏱️ Thời gian xử lý: <strong>${processTime}ms</strong>
+          </p>
+        `;
+          document.getElementById("dupBadge").style.display = "none";
+        } else {
+          const showDetails = document.getElementById("showDetails").checked;
+          result.innerHTML = `
+          <div class="result-header error">
+            ⚠️ Tìm Thấy ${duplicates.length} ID Trùng Lặp!
+          </div>
+          <div class="stats-row" style="margin: 15px 0;">
+            <div class="stat-card">
+              <div class="stat-number" style="font-size: 28px;">${totalDups}</div>
+              <div class="stat-label">Tổng Lần Xuất Hiện</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" style="font-size: 28px;">${(
+                (duplicates.length / ids.length) *
+                100
+              ).toFixed(1)}%</div>
+              <div class="stat-label">Tỷ Lệ Trùng</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" style="font-size: 28px;">${processTime}ms</div>
+              <div class="stat-label">Thời Gian Xử Lý</div>
+            </div>
+          </div>
+          ${
+            showDetails
+              ? `
+            <div class="duplicate-list">
+              ${duplicates
+                .map(
+                  ([id, count]) => `
+                <div class="duplicate-item">
+                  <div>
+                    <span class="id">${id}</span>
+                    <span style="margin-left: 15px; color: var(--danger); font-weight: 600;">
+                      ⚠️ Xuất hiện ${count} lần
+                    </span>
+                  </div>
+                  <button class="copy-btn" onclick="copyToClipboard('${id}')">📋 Copy</button>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `
+              : '<p style="margin-top: 10px;">💡 Bật "Hiển thị chi tiết" để xem danh sách ID trùng</p>'
+          }
+        `;
+
+          document.getElementById("dupBadge").textContent = duplicates.length;
+          document.getElementById("dupBadge").style.display = "block";
+        }
+
+        document.getElementById("duplicateCount").textContent = totalDups;
+        ["exportBtn", "removeDupBtn", "copyIdsBtn"].forEach((id) => {
+          document.getElementById(id).style.display = "inline-flex";
+        });
+
+        showNotification(
+          `✅ Hoàn tất! Tìm thấy ${duplicates.length} ID trùng trong ${processTime}ms`,
+          "success"
+        );
+      }
+
+      function removeDuplicates() {
+        const input = document.getElementById("input").value;
+        const lines = input.split("\n");
+        const seen = new Set();
+        const unique = [];
+
+        lines.forEach((line) => {
+          const ids = extractCommentIds(line);
+          if (ids.length === 0 || !seen.has(ids[0])) {
+            if (ids.length > 0) seen.add(ids[0]);
+            unique.push(line);
+          }
+        });
+
+        document.getElementById("input").value = unique.join("\n");
+        showNotification(
+          `✅ Đã xóa ${lines.length - unique.length} dòng trùng lặp!`,
+          "success"
+        );
+        checkDup();
+      }
+
+      function copyUniqueIds() {
+        const input = document.getElementById("input").value;
+        const ids = extractCommentIds(input);
+        const unique = [...new Set(ids)];
+        copyToClipboard(unique.join("\n"));
+        showNotification(
+          `✅ Đã copy ${unique.length} ID duy nhất vào clipboard!`,
+          "success"
+        );
+      }
+
+      function exportResults() {
+        const input = document.getElementById("input").value;
+        const blob = new Blob([input], { type: "text/plain;charset=utf-8" });
+        downloadBlob(blob, `traffic90_${Date.now()}.txt`);
+        stats.totalExports++;
+        saveData();
+        showNotification("✅ Đã xuất file thành công!", "success");
+      }
+
+      function exportDuplicatesOnly() {
+        const duplicates = Object.entries(duplicateData)
+          .filter(([id, count]) => count > 1)
+          .map(([id]) => id);
+
+        if (duplicates.length === 0) {
+          showNotification("❌ Không có ID trùng để xuất!", "error");
+          return;
+        }
+
+        const blob = new Blob([duplicates.join("\n")], {
+          type: "text/plain;charset=utf-8",
+        });
+        downloadBlob(blob, `duplicates_only_${Date.now()}.txt`);
+        showNotification(
+          `✅ Đã xuất ${duplicates.length} ID trùng!`,
+          "success"
+        );
+      }
+
+      function clearAll() {
+        if (confirm("Bạn có chắc muốn xóa tất cả dữ liệu?")) {
+          document.getElementById("input").value = "";
+          document.getElementById("result").className = "result-box";
+          document.getElementById("result").innerHTML = "";
+
+          // Reset statistics
+          document.getElementById("duplicateCount").textContent = "0";
+          document.getElementById("totalIds").textContent = "0";
+          document.getElementById("uniqueIds").textContent = "0";
+          document.getElementById("dupPercentage").textContent = "0%";
+          document.getElementById("lineCount").textContent = "0 dòng";
+          document.getElementById("charCount").textContent = "0 ký tự";
+          document.getElementById("wordCount").textContent = "0 từ";
+          document.getElementById("idCount").textContent = "0 IDs phát hiện";
+
+          ["exportBtn", "removeDupBtn", "copyIdsBtn"].forEach((id) => {
+            document.getElementById(id).style.display = "none";
+          });
+          document.getElementById("dupBadge").style.display = "none";
+          showNotification("✅ Đã xóa tất cả dữ liệu!", "success");
+        }
+      }
+
+      // TAB 2: Compare Lists
+      function compareLists() {
+        const textA = document.getElementById("listA").value;
+        const textB = document.getElementById("listB").value;
+        const textC = document.getElementById("listC").value;
+
+        if (!textA.trim() || !textB.trim()) {
+          showNotification("❌ Vui lòng nhập ít nhất 2 danh sách!", "error");
+          return;
+        }
+
+        const idsA = new Set(extractCommentIds(textA));
+        const idsB = new Set(extractCommentIds(textB));
+        const idsC = textC.trim() ? new Set(extractCommentIds(textC)) : null;
+
+        const common = [...idsA].filter((id) => idsB.has(id));
+        const onlyA = [...idsA].filter((id) => !idsB.has(id));
+        const onlyB = [...idsB].filter((id) => !idsA.has(id));
+
+        let html = `
+        <div class="result-header success">
+          ⚖️ Kết Quả So Sánh
+        </div>
+        <div class="stats-row" style="margin: 15px 0;">
+          <div class="stat-card">
+            <div class="stat-number" style="font-size: 28px;">${idsA.size}</div>
+            <div class="stat-label">Danh Sách A</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" style="font-size: 28px;">${idsB.size}</div>
+            <div class="stat-label">Danh Sách B</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" style="font-size: 28px; color: var(--success);">${common.length}</div>
+            <div class="stat-label">ID Chung</div>
+          </div>
+        </div>
+        <div style="margin-top: 20px;">
+          <div class="feature-card">
+            <strong>📊 Chi tiết:</strong><br>
+            <div style="margin-top: 10px; line-height: 2;">
+              🟢 ID chung (A ∩ B): <strong>${common.length}</strong><br>
+              🔵 Chỉ trong A: <strong>${onlyA.length}</strong><br>
+              🟠 Chỉ trong B: <strong>${onlyB.length}</strong>
+            </div>
+          </div>
+        </div>
+      `;
+
+        if (idsC) {
+          const commonABC = common.filter((id) => idsC.has(id));
+          html += `
+          <div class="feature-card">
+            <strong>🎯 So sánh 3 danh sách:</strong><br>
+            <div style="margin-top: 10px; line-height: 2;">
+              ✨ ID có trong cả 3 (A ∩ B ∩ C): <strong>${commonABC.length}</strong><br>
+              📋 Danh Sách C có: <strong>${idsC.size} IDs</strong>
+            </div>
+          </div>
+        `;
+          comparisonResult = {
+            common,
+            onlyA,
+            onlyB,
+            idsC: [...idsC],
+            commonABC,
+          };
+        } else {
+          comparisonResult = { common, onlyA, onlyB };
+        }
+
+        document.getElementById("compareResult").innerHTML = html;
+        document.getElementById("compareResult").className = "result-box show";
+        showNotification("✅ So sánh hoàn tất!", "success");
+      }
+
+      function swapLists() {
+        const temp = document.getElementById("listA").value;
+        document.getElementById("listA").value =
+          document.getElementById("listB").value;
+        document.getElementById("listB").value = temp;
+        showNotification("✅ Đã đổi chỗ A ↔ B!", "success");
+      }
+
+      function clearCompare() {
+        document.getElementById("listA").value = "";
+        document.getElementById("listB").value = "";
+        document.getElementById("listC").value = "";
+        document.getElementById("compareResult").className = "result-box";
+        comparisonResult = null;
+      }
+
+      function exportComparison() {
+        if (!comparisonResult) {
+          showNotification("❌ Chưa có kết quả so sánh!", "error");
+          return;
+        }
+
+        let output = "=== KẾT QUẢ SO SÁNH ===\n\n";
+        output += `ID CHUNG (${comparisonResult.common.length}):\n`;
+        output += comparisonResult.common.join("\n") + "\n\n";
+        output += `CHỈ TRONG A (${comparisonResult.onlyA.length}):\n`;
+        output += comparisonResult.onlyA.join("\n") + "\n\n";
+        output += `CHỈ TRONG B (${comparisonResult.onlyB.length}):\n`;
+        output += comparisonResult.onlyB.join("\n");
+
+        if (comparisonResult.commonABC) {
+          output +=
+            "\n\n" + `ID TRONG CẢ 3 (${comparisonResult.commonABC.length}):\n`;
+          output += comparisonResult.commonABC.join("\n");
+        }
+
+        const blob = new Blob([output], { type: "text/plain;charset=utf-8" });
+        downloadBlob(blob, `comparison_${Date.now()}.txt`);
+        showNotification("✅ Đã xuất kết quả so sánh!", "success");
+      }
+
+      // TAB 3: Clean
+      function extractIds() {
+        const input = document.getElementById("cleanInput").value;
+        if (!input.trim()) {
+          showNotification("❌ Vui lòng nhập dữ liệu!", "error");
+          return;
+        }
+
+        const ids = extractCommentIds(input);
+        let result = ids;
+
+        if (document.getElementById("removeEmpty").checked) {
+          result = result.filter((id) => id.trim());
+        }
+        if (document.getElementById("removeDupClean").checked) {
+          result = [...new Set(result)];
+        }
+        if (document.getElementById("trimSpaces").checked) {
+          result = result.map((id) => id.trim());
+        }
+        if (document.getElementById("sortClean").checked) {
+          result.sort();
+        }
+
+        document.getElementById("cleanInput").value = result.join("\n");
+        document.getElementById("cleanResult").innerHTML = `
+        <div class="result-header success">
+          ✅ Đã trích xuất ${result.length} IDs
+        </div>
+      `;
+        document.getElementById("cleanResult").className = "result-box show";
+        showNotification(`✅ Đã trích xuất ${result.length} IDs!`, "success");
+      }
+
+      function cleanAll() {
+        extractIds();
+      }
+
+      function sortLinks() {
+        const input = document.getElementById("cleanInput").value;
+        if (!input.trim()) {
+          showNotification("❌ Vui lòng nhập dữ liệu!", "error");
+          return;
+        }
+
+        const lines = input.split("\n").filter((l) => l.trim());
+        lines.sort();
+        document.getElementById("cleanInput").value = lines.join("\n");
+        showNotification("✅ Đã sắp xếp!", "success");
+      }
+
+      function formatLinks() {
+        const input = document.getElementById("cleanInput").value;
+        const format = document.getElementById("formatType").value;
+
+        if (!input.trim()) {
+          showNotification("❌ Vui lòng nhập dữ liệu!", "error");
+          return;
+        }
+
+        const ids = extractCommentIds(input);
+        let formatted = [];
+
+        ids.forEach((id) => {
+          if (format === "ids") {
+            formatted.push(id);
+          } else if (format === "facebook") {
+            formatted.push(`https://facebook.com/comment/?comment_id=${id}`);
+          } else if (format === "qq88") {
+            formatted.push(`https://qq88.traffic90.com/comment/${id}`);
+          } else if (format === "custom") {
+            const customFormat = document.getElementById("customFormat").value;
+            formatted.push(customFormat.replace("{id}", id));
+          }
+        });
+
+        document.getElementById("cleanInput").value = formatted.join("\n");
+        showNotification(
+          `✅ Đã định dạng ${formatted.length} links!`,
+          "success"
+        );
+      }
+
+      function toggleCustomFormat() {
+        const format = document.getElementById("formatType").value;
+        document.getElementById("customFormatGroup").style.display =
+          format === "custom" ? "flex" : "none";
+      }
+
+      function clearClean() {
+        document.getElementById("cleanInput").value = "";
+        document.getElementById("cleanResult").className = "result-box";
+      }
+
+      // TAB 4: Split
+      function splitList() {
+        const input = document.getElementById("splitInput").value;
+        const splitType = document.getElementById("splitType").value;
+        const splitValue = parseInt(
+          document.getElementById("splitValue").value
+        );
+
+        if (!input.trim()) {
+          showNotification("❌ Vui lòng nhập dữ liệu!", "error");
+          return;
+        }
+
+        if (!splitValue || splitValue < 1) {
+          showNotification("❌ Giá trị không hợp lệ!", "error");
+          return;
+        }
+
+        let lines = input.split("\n").filter((l) => l.trim());
+
+        if (document.getElementById("splitRemoveDup").checked) {
+          const ids = lines.map((l) => extractCommentIds(l)[0]).filter(Boolean);
+          const unique = [...new Set(ids)];
+          lines = unique;
+        }
+
+        if (document.getElementById("splitShuffle").checked) {
+          lines = lines.sort(() => Math.random() - 0.5);
+        }
+
+        splitParts = [];
+
+        if (splitType === "lines") {
+          for (let i = 0; i < lines.length; i += splitValue) {
+            splitParts.push(lines.slice(i, i + splitValue));
+          }
+        } else {
+          const partSize = Math.ceil(lines.length / splitValue);
+          for (let i = 0; i < splitValue; i++) {
+            const part = lines.slice(i * partSize, (i + 1) * partSize);
+            if (part.length > 0) splitParts.push(part);
+          }
+        }
+
+        let html = `
+        <div class="result-header success">
+          ✅ Đã chia thành ${splitParts.length} phần
+        </div>
+        <div style="margin-top: 15px;">
+      `;
+
+        splitParts.forEach((part, index) => {
+          html += `
+          <div class="feature-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong>📄 Phần ${index + 1} (${part.length} dòng)</strong>
+              <button class="copy-btn" onclick="downloadSplit(${index})">📥 Tải</button>
+            </div>
+          </div>
+        `;
+        });
+
+        html += "</div>";
+        document.getElementById("splitResult").innerHTML = html;
+        document.getElementById("splitResult").className = "result-box show";
+        showNotification(
+          `✅ Đã chia thành ${splitParts.length} phần!`,
+          "success"
+        );
+      }
+
+      function downloadSplit(index) {
+        const blob = new Blob([splitParts[index].join("\n")], {
+          type: "text/plain;charset=utf-8",
+        });
+        downloadBlob(blob, `part_${index + 1}_${Date.now()}.txt`);
+      }
+
+      function downloadAllSplits() {
+        if (splitParts.length === 0) {
+          showNotification("❌ Chưa có phần nào để tải!", "error");
+          return;
+        }
+
+        splitParts.forEach((part, index) => {
+          setTimeout(() => downloadSplit(index), index * 300);
+        });
+        showNotification(`✅ Đang tải ${splitParts.length} file...`, "success");
+      }
+
+      function updateSplitPlaceholder() {
+        const type = document.getElementById("splitType").value;
+        const input = document.getElementById("splitValue");
+        input.placeholder = type === "lines" ? "VD: 100" : "VD: 5";
+      }
+
+      function clearSplit() {
+        document.getElementById("splitInput").value = "";
+        document.getElementById("splitResult").className = "result-box";
+        splitParts = [];
+      }
+
+      // TAB 5: Merge Files
+      function handleMergeFiles(event) {
+        const files = Array.from(event.target.files);
+        filesList = [];
+
+        let html =
+          '<div class="feature-card"><strong>📁 Files đã chọn:</strong><br>';
+        files.forEach((file, index) => {
+          html += `<div style="margin-top: 8px;">📄 ${file.name} (${(
+            file.size / 1024
+          ).toFixed(1)} KB)</div>`;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            filesList.push({ name: file.name, content: e.target.result });
+            if (filesList.length === files.length) {
+              showNotification(`✅ Đã tải ${files.length} files!`, "success");
+            }
+          };
+          reader.readAsText(file);
+        });
+        html += "</div>";
+        document.getElementById("mergeFileList").innerHTML = html;
+      }
+
+      function mergeFiles() {
+        if (filesList.length === 0) {
+          showNotification("❌ Chưa chọn file nào!", "error");
+          return;
+        }
+
+        let allLines = [];
+        filesList.forEach((file) => {
+          const lines = file.content.split("\n").filter((l) => l.trim());
+          allLines = allLines.concat(lines);
+        });
+
+        if (document.getElementById("mergeRemoveDup").checked) {
+          const ids = allLines
+            .map((l) => extractCommentIds(l)[0])
+            .filter(Boolean);
+          allLines = [...new Set(ids)];
+        }
+
+        if (document.getElementById("mergeSortAlpha").checked) {
+          allLines.sort();
+        }
+
+        mergedContent = allLines.join("\n");
+
+        document.getElementById("mergeResult").innerHTML = `
+        <div class="result-header success">
+          ✅ Đã gộp ${filesList.length} files
+        </div>
+        <div class="feature-card">
+          <strong>📊 Thống kê:</strong><br>
+          <div style="margin-top: 10px; line-height: 2;">
+            📄 Số file: <strong>${filesList.length}</strong><br>
+            📋 Tổng dòng: <strong>${allLines.length}</strong><br>
+            🔢 Ký tự: <strong>${mergedContent.length}</strong>
+          </div>
+        </div>
+      `;
+        document.getElementById("mergeResult").className = "result-box show";
+        showNotification(
+          `✅ Đã gộp ${filesList.length} files thành ${allLines.length} dòng!`,
+          "success"
+        );
+      }
+
+      function exportMerged() {
+        if (!mergedContent) {
+          showNotification("❌ Chưa có dữ liệu để xuất!", "error");
+          return;
+        }
+
+        const blob = new Blob([mergedContent], {
+          type: "text/plain;charset=utf-8",
+        });
+        downloadBlob(blob, `merged_${Date.now()}.txt`);
+        showNotification("✅ Đã xuất file gộp!", "success");
+      }
+
+      function clearMerge() {
+        document.getElementById("mergeFiles").value = "";
+        document.getElementById("mergeFileList").innerHTML = "";
+        document.getElementById("mergeResult").className = "result-box";
+        filesList = [];
+        mergedContent = "";
+      }
+
+      // TAB 6: Random
+      function randomPick() {
+        const input = document.getElementById("randomInput").value;
+        const count = parseInt(document.getElementById("randomCount").value);
+
+        if (!input.trim()) {
+          showNotification("❌ Vui lòng nhập dữ liệu!", "error");
+          return;
+        }
+
+        if (!count || count < 1) {
+          showNotification("❌ Số lượng không hợp lệ!", "error");
+          return;
+        }
+
+        let lines = input.split("\n").filter((l) => l.trim());
+        let picked = [];
+
+        if (document.getElementById("randomUnique").checked) {
+          const shuffled = [...lines].sort(() => Math.random() - 0.5);
+          picked = shuffled.slice(0, Math.min(count, lines.length));
+        } else {
+          for (let i = 0; i < count; i++) {
+            picked.push(lines[Math.floor(Math.random() * lines.length)]);
+          }
+        }
+
+        if (document.getElementById("randomSort").checked) {
+          picked.sort();
+        }
+
+        document.getElementById("randomResult").innerHTML = `
+        <div class="result-header success">
+          🎲 Đã chọn ngẫu nhiên ${picked.length} items
+        </div>
+        <div class="duplicate-list">
+          ${picked
+            .map(
+              (item, i) => `
+            <div class="duplicate-item">
+              <div><strong>${i + 1}.</strong> ${item}</div>
+              <button class="copy-btn" onclick="copyToClipboard('${item}')">📋</button>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+        <div style="margin-top: 15px;">
+          <button class="btn-info" onclick="copyToClipboard(\`${picked.join(
+            "\\n"
+          )}\`)" style="width: 100%;">
+            📋 Copy tất cả
+          </button>
+        </div>
+      `;
+        document.getElementById("randomResult").className = "result-box show";
+        showNotification(`✅ Đã chọn ${picked.length} items!`, "success");
+      }
+
+      function shuffleList() {
+        const input = document.getElementById("randomInput").value;
+        if (!input.trim()) {
+          showNotification("❌ Vui lòng nhập dữ liệu!", "error");
+          return;
+        }
+
+        const lines = input.split("\n").filter((l) => l.trim());
+        const shuffled = lines.sort(() => Math.random() - 0.5);
+        document.getElementById("randomInput").value = shuffled.join("\n");
+        showNotification("✅ Đã xáo trộn!", "success");
+      }
+
+      function exportRandom() {
+        const result = document.getElementById("randomResult");
+        if (!result.classList.contains("show")) {
+          showNotification("❌ Chưa có kết quả!", "error");
+          return;
+        }
+
+        const items = Array.from(
+          result.querySelectorAll(".duplicate-item")
+        ).map((item) => item.textContent.replace(/📋/, "").trim());
+
+        const blob = new Blob([items.join("\n")], {
+          type: "text/plain;charset=utf-8",
+        });
+        downloadBlob(blob, `random_${Date.now()}.txt`);
+        showNotification("✅ Đã xuất kết quả!", "success");
+      }
+
+      function clearRandom() {
+        document.getElementById("randomInput").value = "";
+        document.getElementById("randomResult").className = "result-box";
+      }
+
+      // TAB 7: Quick Actions
+      async function quickCheckPaste() {
+        try {
+          const text = await navigator.clipboard.readText();
+          document.getElementById("input").value = text;
+          switchTab(0);
+          checkDup();
+        } catch (err) {
+          showNotification("❌ Không thể đọc clipboard!", "error");
+        }
+      }
+
+      async function quickExtractIds() {
+        try {
+          const text = await navigator.clipboard.readText();
+          const ids = extractCommentIds(text);
+          const unique = [...new Set(ids)];
+          await navigator.clipboard.writeText(unique.join("\n"));
+          showNotification(
+            `✅ Đã copy ${unique.length} IDs vào clipboard!`,
+            "success"
+          );
+        } catch (err) {
+          showNotification("❌ Không thể truy cập clipboard!", "error");
+        }
+      }
+
+      async function quickRemoveDuplicates() {
+        try {
+          const text = await navigator.clipboard.readText();
+          const lines = text.split("\n").filter((l) => l.trim());
+          const unique = [...new Set(lines)];
+          await navigator.clipboard.writeText(unique.join("\n"));
+          showNotification(
+            `✅ Đã xóa ${lines.length - unique.length} dòng trùng!`,
+            "success"
+          );
+        } catch (err) {
+          showNotification("❌ Không thể truy cập clipboard!", "error");
+        }
+      }
+
+      async function quickSortList() {
+        try {
+          const text = await navigator.clipboard.readText();
+          const lines = text.split("\n").filter((l) => l.trim());
+          lines.sort();
+          await navigator.clipboard.writeText(lines.join("\n"));
+          showNotification("✅ Đã sắp xếp và copy!", "success");
+        } catch (err) {
+          showNotification("❌ Không thể truy cập clipboard!", "error");
+        }
+      }
+
+      async function quickCountIds() {
+        try {
+          const text = await navigator.clipboard.readText();
+          const ids = extractCommentIds(text);
+          const unique = new Set(ids);
+          showNotification(
+            `📊 Tìm thấy ${ids.length} IDs (${unique.size} duy nhất)`,
+            "success"
+          );
+        } catch (err) {
+          showNotification("❌ Không thể đọc clipboard!", "error");
+        }
+      }
+
+      // Utility Functions
+      function copyToClipboard(text) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => {
+            showNotification("✅ Đã copy vào clipboard!", "success");
+          })
+          .catch(() => {
+            showNotification("❌ Không thể copy!", "error");
+          });
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function showNotification(message, type = "success") {
+        const notification = document.getElementById("notification");
+        const content = document.getElementById("notificationContent");
+        content.textContent = message;
+        notification.style.borderLeftColor =
+          type === "success" ? "var(--success)" : "var(--danger)";
+        notification.style.display = "block";
+        setTimeout(() => {
+          notification.style.display = "none";
+        }, 3000);
+      }
+
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+        localStorage.setItem(
+          "darkMode",
+          document.body.classList.contains("dark-mode")
+        );
+      }
+
+      function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function quickExport() {
+        const activeTab = document.querySelector(".tab.active");
+        const tabIndex = Array.from(activeTab.parentElement.children).indexOf(
+          activeTab
+        );
+
+        if (tabIndex === 0) exportResults();
+        else if (tabIndex === 1) exportComparison();
+        else if (tabIndex === 5) exportRandom();
+        else showNotification("ℹ️ Tab này không hỗ trợ xuất nhanh", "info");
+      }
+
+      function showHelp() {
+        alert(`🚀 TRAFFIC90 ULTIMATE TOOL v10.0 PRO MAX
+
+📖 HƯỚNG DẪN NHANH:
+
+1️⃣ KIỂM TRA TRÙNG:
+   - Dán links/IDs vào ô input
+   - Nhấn "Kiểm Tra Trùng" hoặc Ctrl+D
+   - Xem chi tiết ID trùng lặp
+
+2️⃣ SO SÁNH:
+   - Dán 2-3 danh sách
+   - Tìm ID chung và riêng biệt
+
+3️⃣ LÀM SẠCH:
+   - Trích xuất ID từ links
+   - Định dạng theo ý muốn
+
+4️⃣ CHIA NHỎ:
+   - Chia danh sách lớn thành nhiều phần
+
+5️⃣ GỘP FILE:
+   - Kết hợp nhiều file thành 1
+
+6️⃣ NGẪU NHIÊN:
+   - Chọn ngẫu nhiên từ danh sách
+
+7️⃣ THAO TÁC NHANH:
+   - Xử lý clipboard siêu tốc!
+
+⌨️ PHÍM TẮT:
+Ctrl+D: Kiểm tra trùng
+Ctrl+E: Xuất file
+Ctrl+K: Xóa tất cả
+
+💡 MẸO: Bật dark mode bằng nút 🌓 ở góc trên!`);
+      }
+
+      // Drag & Drop
+      function handleDrop(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        document.getElementById("dropZone").classList.remove("dragover");
+
+        const file = e.dataTransfer.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            document.getElementById("input").value = event.target.result;
+            updateCharCount();
+            showNotification("✅ Đã tải file thành công!", "success");
+          };
+          reader.readAsText(file);
+        }
+      }
+
+      function handleDragOver(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        document.getElementById("dropZone").classList.add("dragover");
+      }
+
+      function handleDragLeave(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        document.getElementById("dropZone").classList.remove("dragover");
+      }
+
+      function handleFileSelect(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            document.getElementById("input").value = event.target.result;
+            updateCharCount();
+            showNotification("✅ Đã tải file thành công!", "success");
+          };
+          reader.readAsText(file);
+        }
+      }
+
+      // Keyboard Shortcuts
+      document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && e.key === "d") {
+          e.preventDefault();
+          checkDup();
+        } else if (e.ctrlKey && e.key === "e") {
+          e.preventDefault();
+          quickExport();
+        } else if (e.ctrlKey && e.key === "k") {
+          e.preventDefault();
+          clearAll();
+        }
+      });
+
+      // Initialize
+      updateCharCount();
+    </script>
+  </body>
+</html>
